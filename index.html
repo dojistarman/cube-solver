@@ -135,13 +135,13 @@
       [hidden] { display: none !important; }
 
       /* ---------- home ---------- */
-      .home-hero { text-align: center; padding: 18px 0 6px; }
-      .home-hero h1 { font-size: clamp(1.9rem, 5.5vw, 2.9rem); margin: 6px 0 4px; }
+      .home-hero { text-align: center; padding: 8px 0 2px; }
+      .home-hero h1 { font-size: clamp(1.8rem, 5.5vw, 2.6rem); margin: 4px 0 2px; }
       .home-hero .lede { margin: 0 auto; }
-      .mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0 8px; }
+      .mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 8px; }
       @media (max-width: 640px) { .mode-cards { grid-template-columns: 1fr; } }
       .mode-card {
-        text-align: left; border-radius: 22px; padding: 22px; min-height: 150px;
+        text-align: left; border-radius: 22px; padding: 16px 18px; min-height: 0;
         border: 3px solid var(--line); background: var(--surface); color: var(--ink);
         box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
       }
@@ -151,6 +151,47 @@
       .mode-card.learn { border-color: var(--sun); }
       .mode-card .mc-stars { margin-top: auto; font-weight: 800; color: var(--ink-soft); font-size: 0.95rem; }
       .privacy-note { text-align: center; color: var(--ink-soft); font-weight: 700; margin-top: 14px; }
+
+      /* ---------- solve entry (compact, scan-first) ---------- */
+      .view-head.compact { margin: 4px 0 0; }
+      .view-head.compact h2 { font-size: 1.45rem; }
+      .solve-lede { font-size: 1.02rem; font-weight: 600; color: var(--ink-soft); margin: 2px 0 12px; }
+      .scan-hero {
+        display: flex; align-items: center; justify-content: center; gap: 12px;
+        width: 100%; min-height: 76px; padding: 14px 18px;
+        background: var(--accent); border: 3px solid var(--accent); color: var(--accent-ink);
+        border-radius: 18px; box-shadow: var(--shadow);
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.15;
+        text-align: center;
+      }
+      .scan-hero .scan-hero-sub { display: block; font-family: "Nunito", sans-serif; font-weight: 700; font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
+      .scan-hero:active { transform: translateY(1px); }
+      .paint-hero {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%; min-height: 60px; padding: 12px 18px; margin-top: 10px;
+        background: var(--surface); border: 3px solid var(--sun); color: var(--ink);
+        border-radius: 16px; box-shadow: var(--shadow);
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.2rem;
+      }
+      .paint-hero:active { transform: translateY(1px); }
+      .paint-area { margin-top: 14px; }
+      .paint-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .paint-tools .btn { min-height: 42px; padding: 7px 13px; font-size: 0.92rem; border-radius: 11px; }
+      .solve-actions {
+        margin-top: 14px; background: var(--surface); border: 2px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px;
+      }
+      .solve-actions .btn-row { margin: 0; }
+      .solve-actions .small { margin: 8px 0 0; }
+      details.more-ways { margin-top: 14px; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 2px 14px 10px; }
+      details.more-ways summary { font-weight: 800; cursor: pointer; padding: 11px 0 6px; min-height: 44px; font-size: 0.98rem; }
+      details.more-ways .btn { min-height: 44px; }
+      .learn-strip {
+        display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+        margin-top: 14px; background: var(--surface); border: 2px solid var(--line);
+        border-radius: 14px; padding: 10px 14px; color: var(--ink); font-weight: 700; min-height: 52px;
+      }
+      .learn-strip .ls-arrow { margin-left: auto; font-weight: 800; color: var(--accent); white-space: nowrap; }
 
       /* ---------- cube net ---------- */
       .cube-net {
@@ -313,6 +354,14 @@
       .scan-feedback.warn { background: var(--sun); color: #4a3200; border-color: #d9a400; }
       .scan-light-tip { text-align: center; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; margin: 10px auto 0; max-width: 520px; }
 
+      /* auto-capture progress */
+      .autocap { max-width: 520px; margin: 12px auto 0; }
+      .autocap-track { height: 12px; border-radius: 999px; background: var(--surface-2); border: 2px solid var(--line); overflow: hidden; }
+      .autocap-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 130ms linear; }
+      .autocap-fill.got { background: var(--good); }
+      .autocap-text { text-align: center; font-weight: 800; font-size: 1.02rem; margin: 7px 0 0; min-height: 1.5em; }
+      @media (prefers-reduced-motion: reduce) { .autocap-fill { transition: none; } }
+
       /* scanner guidance: animated mini cube (WebGL, same renderer as player) */
       .mini-stage { position: relative; width: 168px; height: 168px; flex: 0 0 auto; }
       .mini-stage canvas { display: block; width: 100%; height: 100%; }
@@ -457,12 +506,12 @@
         <section id="view-home" class="view">
           <div class="home-hero">
             <h1>Solve your Rubik's Cube!</h1>
-            <p class="lede">Show the cube to your phone camera or paint its colours, and we'll walk you through solving it — or learn to do it all by yourself.</p>
+            <p class="lede">Scan your cube with the camera — we'll walk you through solving it.</p>
           </div>
           <div class="mode-cards">
             <button class="mode-card solve" id="goSolve">
               <span class="mc-title">Solve my cube</span>
-              <span class="mc-sub">Scan or paint your mixed-up cube and follow the steps. The computer finds a short way to solve it (usually under 25 moves).</span>
+              <span class="mc-sub">Scan your mixed-up cube and follow the steps — usually under 25 moves.</span>
               <span class="mc-stars">Great for un-mixing a cube</span>
             </button>
             <button class="mode-card learn" id="goLearn">
@@ -476,48 +525,61 @@
 
         <!-- ============ SOLVE ============ -->
         <section id="view-solve" class="view" hidden>
-          <div class="view-head">
+          <div class="view-head compact">
             <button class="back-btn" data-home>← Home</button>
             <h2>Solve my cube</h2>
           </div>
-          <p class="small" style="font-size:1rem">Hold your cube with the <strong>white centre on top</strong> and the <strong>green centre facing you</strong>. Paint each face exactly as you see it — the top row of each side face touches the white face. Quicker: <strong>scan it with the camera</strong>.</p>
-          <div id="paintHold" class="msg info" role="note" style="margin:0 0 14px" hidden></div>
-          <div class="solve-layout">
-            <div class="card">
-              <div id="paintNet"></div>
-              <div class="counts" id="paintCounts" aria-live="polite"></div>
-            </div>
-            <div class="card controls">
-              <h3>1. Pick a colour</h3>
-              <div class="palette" id="palette" role="group" aria-label="Colour palette"></div>
-              <h3>2. Paint the cube</h3>
-              <p class="small">Tap squares on the cube to colour them. The middle square of each face is already right — it can't change.</p>
-              <div class="btn-row">
-                <button class="btn" id="undoPaint">↩ Undo</button>
-                <button class="btn" id="clearPaint">Clear</button>
-                <button class="btn" id="resetSolved">Reset to solved</button>
+          <p class="solve-lede">Got a mixed-up cube? Scan it — it takes about a minute.</p>
+
+          <button class="scan-hero" id="scanBtn" aria-label="Scan my cube with the camera">
+            <span>📷 Scan my cube<span class="scan-hero-sub">Point the camera at each side — no painting needed</span></span>
+          </button>
+          <button class="paint-hero" id="paintToggle" aria-expanded="false" aria-controls="paintArea">🎨 Paint the colours instead</button>
+
+          <div id="paintHold" class="msg info" role="note" style="margin:14px 0 0" hidden></div>
+
+          <div id="paintArea" class="paint-area" hidden>
+            <p class="small" style="margin:0 0 10px">Hold your cube with the <strong>white centre on top</strong> and the <strong>green centre facing you</strong>. Pick a colour, then tap squares to paint them. The middle square of each face can't change.</p>
+            <div class="solve-layout">
+              <div class="card">
+                <div id="paintNet"></div>
+                <div class="counts" id="paintCounts" aria-live="polite"></div>
               </div>
-              <div class="btn-row">
-                <button class="btn" id="scrambleBtn">🎲 Scramble it for me</button>
-                <button class="btn" id="scanBtn">📷 Scan with camera</button>
-              </div>
-              <details class="more-box">
-                <summary>Type a scramble instead</summary>
-                <p class="small">Type moves like <strong>R U' F2</strong> and we'll mix a solved cube with them.</p>
-                <div class="notation-row">
-                  <input id="notationInput" type="text" placeholder="e.g. R U R' U'" autocomplete="off" spellcheck="false" />
-                  <button class="btn" id="notationApply">Apply</button>
+              <div class="card controls">
+                <h3 style="margin-top:0">Pick a colour</h3>
+                <div class="palette" id="palette" role="group" aria-label="Colour palette"></div>
+                <div class="paint-tools">
+                  <button class="btn" id="undoPaint">↩ Undo</button>
+                  <button class="btn" id="clearPaint">Clear</button>
+                  <button class="btn" id="resetSolved">Reset to solved</button>
                 </div>
-              </details>
-              <h3 style="margin-top:18px">3. Solve it!</h3>
-              <div class="btn-row">
-                <button class="btn primary big" id="solveBtn">⚡ Solve — fast way</button>
-                <button class="btn sun" id="teachBtn">Teach me — learn way</button>
               </div>
-              <p class="small"><strong>Fast way:</strong> about 20 moves — just copy them. <strong>Learn way:</strong> more moves, but it teaches you how.</p>
-              <p class="small" id="solverStatus">The solving brain is warming up…</p>
             </div>
           </div>
+
+          <div id="solveActions" class="solve-actions" hidden>
+            <div class="btn-row">
+              <button class="btn primary big" id="solveBtn">⚡ Solve — fast way</button>
+              <button class="btn sun" id="teachBtn">Teach me — learn way</button>
+            </div>
+            <p class="small"><strong>Fast way:</strong> about 20 moves — just copy them. <strong>Learn way:</strong> more moves, but it teaches you how.</p>
+            <p class="small" id="solverStatus">The solving brain is warming up…</p>
+          </div>
+
+          <details class="more-ways" id="moreWays">
+            <summary>More ways to set up a cube</summary>
+            <div class="btn-row" style="margin:6px 0 10px">
+              <button class="btn" id="scrambleBtn">🎲 Scramble it for me</button>
+            </div>
+            <p class="small" style="margin:0 0 6px">…or type moves like <strong>R U' F2</strong> and we'll mix a solved cube with them:</p>
+            <div class="notation-row">
+              <input id="notationInput" type="text" placeholder="e.g. R U R' U'" autocomplete="off" spellcheck="false" />
+              <button class="btn" id="notationApply">Apply</button>
+            </div>
+          </details>
+
+          <button class="learn-strip" id="solveGoLearn"><span>🎓 Want to learn to solve it yourself?</span><span class="ls-arrow">Lessons →</span></button>
+
           <div id="solveMsg"></div>
 
           <div id="solutionArea" hidden>
@@ -582,8 +644,12 @@
                 <div class="scan-live" id="scanLive" aria-hidden="true"></div>
               </div>
             </div>
-            <div class="player-btns">
-              <button class="btn primary big" id="scanCapture">📸 Capture this face</button>
+            <div class="autocap" aria-live="polite">
+              <div class="autocap-track"><div class="autocap-fill" id="scanAutoFill"></div></div>
+              <p class="autocap-text" id="scanAutoText">Line up one face in the square — it captures by itself when you hold still.</p>
+            </div>
+            <div class="player-btns" style="margin:6px 0">
+              <button class="btn" id="scanCapture">📸 Capture now instead</button>
             </div>
             <div class="photo-fallback">
               <label class="btn" for="scanPhotoInput">Use a photo of this face instead</label>
@@ -3605,12 +3671,99 @@ function toEngineString(displayState) {
 const PAINT_TO_ENGINE = { W: 'U', Y: 'D', G: 'F', B: 'B', R: 'R', O: 'L' };
 const ENGINE_TO_PAINT = { U: 'W', D: 'Y', F: 'G', B: 'B', R: 'R', L: 'O' };
 
+/* ============================================================
+   Auto-capture: decide, from a stream of sampled frames, when
+   the face in the viewfinder is a real cube face, steady and
+   read confidently enough to capture without a button tap.
+   Pure logic (no DOM) so it can be driven by simulated frames.
+   A frame is { colors:[9 letters], margins:[9 Lab margins],
+   rgbs:[9 [r,g,b]], gapRatio: gap luminance / tile luminance
+   (dark sticker gaps => well under 1; a blank wall => ~1),
+   now: milliseconds }.
+   States: 'searching' (no plausible face), 'holding' (stable
+   run building, progress 0..1), 'ready' (capture now),
+   'lowconf' (plausible face, camera unsure), 'lowconf-hint'
+   (unsure for a long while — suggest more light), 'turn'
+   (same face as last capture — waiting for the cube to turn),
+   'cooldown' (just advanced — brief pause before re-arming).
+   ============================================================ */
+const AUTOCAP_DEFAULTS = {
+  stableMs: 700,      // identical classification held this long => capture
+  minMargin: 10,      // every tile's best-vs-runner-up Lab margin must reach this
+  maxDrift: 16,       // mean per-channel RGB drift between frames (0-255)
+  gapMax: 0.78,       // gap/tile luminance ratio that counts as sticker gaps
+  minDistinct: 3,     // ...or this many distinct tile colours also proves a face
+  cooldownMs: 1500,   // pause after advancing to the next face
+  hintMs: 4000        // low confidence this long => show the light hint
+};
+function createAutoCapture(opts) {
+  const o = Object.assign({}, AUTOCAP_DEFAULTS, opts || {});
+  let lastColors = null, lastRgbs = null, stableSince = null;
+  let lockUntil = 0, needChange = false, capturedColors = null, lowConfSince = null;
+  const sameColors = (a, b) => !!a && !!b && a.length === b.length && a.every((c, i) => c === b[i]);
+  function drift(a, b) {
+    if (!a || !b) return 0;
+    let s = 0, n = 0;
+    for (let i = 0; i < 9; i++) for (let ch = 0; ch < 3; ch++) { s += Math.abs(a[i][ch] - b[i][ch]); n++; }
+    return n ? s / n : 0;
+  }
+  function plausible(f) {
+    const distinct = new Set(f.colors).size;
+    const gaps = typeof f.gapRatio === 'number' && isFinite(f.gapRatio) && f.gapRatio < o.gapMax;
+    return gaps || distinct >= o.minDistinct;
+  }
+  return {
+    feed(f) {
+      const now = f.now;
+      if (now < lockUntil) return { state: 'cooldown', progress: 0 };
+      if (!plausible(f)) {
+        lastColors = null; lastRgbs = null; stableSince = null; lowConfSince = null;
+        return { state: 'searching', progress: 0 };
+      }
+      const minMargin = Math.min.apply(null, f.margins);
+      if (minMargin < o.minMargin) {
+        lastColors = null; lastRgbs = null; stableSince = null;
+        if (lowConfSince === null) lowConfSince = now;
+        return { state: (now - lowConfSince >= o.hintMs) ? 'lowconf-hint' : 'lowconf', progress: 0, minMargin };
+      }
+      lowConfSince = null;
+      if (needChange) {
+        if (sameColors(f.colors, capturedColors)) {
+          lastColors = null; lastRgbs = null; stableSince = null;
+          return { state: 'turn', progress: 0 };
+        }
+        needChange = false; capturedColors = null;
+      }
+      if (sameColors(f.colors, lastColors) && drift(f.rgbs, lastRgbs) <= o.maxDrift) {
+        if (stableSince === null) stableSince = now;
+        const elapsed = now - stableSince;
+        if (elapsed >= o.stableMs) return { state: 'ready', progress: 1 };
+        return { state: 'holding', progress: elapsed / o.stableMs };
+      }
+      lastColors = f.colors.slice(); lastRgbs = f.rgbs; stableSince = now;
+      return { state: 'holding', progress: 0 };
+    },
+    // Call when a capture is accepted and the scan moves to the next
+    // face: brief cooldown, then the SAME face will not re-capture —
+    // the classification must change (the cube must actually turn).
+    armAfterCapture(colors, now) {
+      lockUntil = now + o.cooldownMs;
+      needChange = true; capturedColors = colors ? colors.slice() : null;
+      lastColors = null; lastRgbs = null; stableSince = null; lowConfSince = null;
+    },
+    reset() {
+      lastColors = null; lastRgbs = null; stableSince = null;
+      lockUntil = 0; needChange = false; capturedColors = null; lowConfSince = null;
+    }
+  };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     DISPLAY_COLORS, REF_RGB, rgbToLab, classifyColor, classifyDetailed, sampleGrid,
     SCAN_STEPS, SCAN_POSES, SCAN_TARGETS, SCAN_STEP_FACE, buildCentreCalib, recheckTile,
     assembleScanStateFromSteps, refEngineFromDisplay, rotationPerms24, toEngineString,
-    PAINT_TO_ENGINE, ENGINE_TO_PAINT
+    PAINT_TO_ENGINE, ENGINE_TO_PAINT, AUTOCAP_DEFAULTS, createAutoCapture
   };
 }
 
@@ -3775,6 +3928,25 @@ let paint = solvedPaint();
 let paintSource = 'paint'; // 'scan' while the paint net holds a scanned cube (in the scan's reference frame)
 let paintColor = 'R';
 let paintHistory = [];
+/* Solve-entry state: the paint editor stays collapsed and the Solve/Teach
+   actions stay hidden until the user actually has a cube (painted,
+   scanned or scrambled) — the initial screen is just Scan / Paint. */
+let paintOpen = false;
+let cubeEntered = false;
+function syncSolveEntry() {
+  const area = $('#paintArea'), actions = $('#solveActions'), toggle = $('#paintToggle');
+  if (area) area.hidden = !paintOpen;
+  if (actions) actions.hidden = !cubeEntered;
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', paintOpen ? 'true' : 'false');
+    toggle.textContent = paintOpen ? '🎨 Hide the paint editor' : '🎨 Paint the colours instead';
+  }
+}
+function markCubeEntered(openPaint) {
+  cubeEntered = true;
+  if (openPaint) paintOpen = true;
+  syncSolveEntry();
+}
 function solvedPaint() {
   const faceColor = { U: 'W', R: 'R', F: 'G', D: 'Y', L: 'O', B: 'B' };
   return FACE_ORDER.map(f => faceColor[f].repeat(9).split('')).reduce((a, b) => a.concat(b), []);
@@ -3788,6 +3960,7 @@ function renderPaint() {
       paintHistory.push(paint.slice());
       if (paintHistory.length > 60) paintHistory.shift();
       paint[idx] = paintColor;
+      markCubeEntered(false);
       renderPaint();
     }
   });
@@ -3818,6 +3991,14 @@ function buildPalette(container, get, set) {
   }
 }
 buildPalette($('#palette'), () => paintColor, c => { paintColor = c; });
+$('#paintToggle').addEventListener('click', () => {
+  // Opening Paint only expands the editor — Solve/Teach appear once a
+  // tile is actually painted (or a cube is scanned / scrambled).
+  paintOpen = !paintOpen;
+  syncSolveEntry();
+  if (paintOpen) { const a = $('#paintArea'); if (a) a.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+});
+$('#solveGoLearn').addEventListener('click', () => { renderLessonList(); showView('learn'); });
 $('#undoPaint').addEventListener('click', () => {
   if (paintHistory.length) { paint = paintHistory.pop(); renderPaint(); }
 });
@@ -3839,6 +4020,7 @@ $('#scrambleBtn').addEventListener('click', () => {
   paintSource = 'paint';
   paint = engineToDisplay(engine, FRAME_A_MAP).split('');
   paintHistory = [];
+  markCubeEntered(true);
   renderPaint();
   setSolveMsg('info', 'Mixed up with: <strong>' + toks.join(' ') + '</strong> — now press Solve!');
 });
@@ -3851,6 +4033,7 @@ $('#notationApply').addEventListener('click', () => {
     paintSource = 'paint';
     paint = engineToDisplay(engine, FRAME_A_MAP).split('');
     paintHistory = [];
+    markCubeEntered(true);
     renderPaint();
     setSolveMsg('info', 'Scramble applied. Press Solve!');
   } catch (e) {
@@ -4852,6 +5035,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') { stopPlay(); solStep(-1); }
 });
 renderPaint();
+syncSolveEntry();
 renderStars();
 
 /* ================= SCANNER ================= */
@@ -4931,6 +5115,7 @@ function updateScanStepUI() {
   $('#scanReview').hidden = true;
 }
 function sampleFromPixels(readPixel, x, y, side) { return sampleGrid(readPixel, x, y, side); }
+let lastGapRatio = null;
 function sampleVideoFrame() {
   const v = $('#scanVideo');
   if (!v.videoWidth) return null;
@@ -4948,21 +5133,87 @@ function sampleVideoFrame() {
     const i = (y * data.width + x) * 4;
     return [data.data[i], data.data[i + 1], data.data[i + 2]];
   };
-  return sampleFromPixels(read, gx, gy, gs);
+  const rgbs = sampleFromPixels(read, gx, gy, gs);
+  // Gap check for auto-capture: the seams between stickers (dark plastic)
+  // should be much darker than the tiles. Sample the two internal grid
+  // lines at each cell centre; a blank wall/floor scores ~1, a real face
+  // well under 1.
+  const lum = p => 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2];
+  let gapSum = 0, gapN = 0;
+  for (const b of [1, 2]) for (let k = 0; k < 3; k++) {
+    const mid = (k + 0.5) / 3;
+    gapSum += lum(read(Math.round(gx + gs * b / 3), Math.round(gy + gs * mid))); gapN++;
+    gapSum += lum(read(Math.round(gx + gs * mid), Math.round(gy + gs * b / 3))); gapN++;
+  }
+  const tileLum = rgbs.reduce((s, p) => s + lum(p), 0) / rgbs.length;
+  lastGapRatio = tileLum > 4 ? (gapSum / gapN) / tileLum : null;
+  return rgbs;
 }
-function paintLivePreview(rgbs) {
+function paintLivePreview(rgbs, colors) {
   const el = $('#scanLive');
   el.innerHTML = '';
-  for (const rgb of rgbs) {
-    const c = classifyColor(rgb, {});
+  rgbs.forEach((rgb, idx) => {
+    const c = colors ? colors[idx] : classifyColor(rgb, {});
     const i = document.createElement('i');
     i.className = 'c-' + c;
     el.appendChild(i);
+  });
+}
+
+/* ---------- auto-capture wiring ---------- */
+const autoCap = createAutoCapture();
+let autoCapBusy = false;
+function setAutoCapUI(state, progress) {
+  const fill = $('#scanAutoFill'), text = $('#scanAutoText');
+  if (!fill || !text) return;
+  fill.classList.remove('got');
+  if (state === 'ready') {
+    fill.style.width = '100%'; fill.classList.add('got');
+    text.textContent = 'Got it! ✓';
+  } else if (state === 'holding') {
+    fill.style.width = Math.round((progress || 0) * 100) + '%';
+    text.textContent = 'Hold still…';
+  } else if (state === 'lowconf-hint') {
+    fill.style.width = '0%';
+    text.textContent = '💡 More light helps the camera be sure — or tap “Capture now instead”.';
+  } else if (state === 'lowconf') {
+    fill.style.width = '0%';
+    text.textContent = 'Getting a clear look… hold still.';
+  } else if (state === 'turn') {
+    fill.style.width = '0%';
+    text.textContent = 'Now turn the cube like the picture, then hold still.';
+  } else if (state === 'cooldown') {
+    fill.style.width = '0%';
+    text.textContent = 'Got it! Next side coming up…';
+  } else {
+    fill.style.width = '0%';
+    text.textContent = 'Line up one face in the square — it captures by itself when you hold still.';
+  }
+}
+function feedAutoCapture(rgbs) {
+  if (autoCapBusy) return;
+  const conf = rgbs.map(rgb => classifyDetailed(rgb, {}));
+  const colors = conf.map(d => d.color);
+  paintLivePreview(rgbs, colors);
+  const res = autoCap.feed({
+    colors, rgbs,
+    margins: conf.map(d => d.margin),
+    gapRatio: lastGapRatio,
+    now: performance.now()
+  });
+  setAutoCapUI(res.state, res.progress);
+  if (res.state === 'ready') {
+    autoCapBusy = true;
+    if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
+    setTimeout(() => { autoCapBusy = false; }, 400);
+    setScanMsg(null);
+    openVerify(rgbs);
   }
 }
 async function startScanner() {
   disposeReviewMini();
   scanStepIdx = 0; scanStepRgbs = []; scanStepColors = []; scanStepConf = []; scanStepFixed = []; verifyCtx = null;
+  autoCap.reset(); autoCapBusy = false; setAutoCapUI('searching', 0);
   setScanMsg(null);
   updateScanStepUI();
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -4980,7 +5231,7 @@ async function startScanner() {
       const rgbs = sampleVideoFrame();
       if (rgbs) {
         lastSampleRgbs = rgbs;
-        paintLivePreview(rgbs);
+        feedAutoCapture(rgbs);
       }
     }, 300);
   } catch (e) {
@@ -5092,12 +5343,16 @@ $('#scanPhotoInput').addEventListener('change', e => {
   img.src = URL.createObjectURL(file);
   e.target.value = '';
 });
-$('#scanRetake').addEventListener('click', () => { verifyCtx = null; updateScanStepUI(); });
+$('#scanRetake').addEventListener('click', () => { verifyCtx = null; autoCap.reset(); setAutoCapUI('searching', 0); updateScanStepUI(); });
 $('#scanAccept').addEventListener('click', () => {
   scanStepRgbs[verifyCtx.step] = verifyCtx.rgbs;
   scanStepColors[verifyCtx.step] = verifyCtx.colors.slice();
   scanStepConf[verifyCtx.step] = verifyCtx.conf;
   scanStepFixed[verifyCtx.step] = verifyCtx.fixed.slice();
+  // The next face must be a NEW face: brief cooldown, and auto-capture
+  // stays off until the colours in the viewfinder actually change.
+  autoCap.armAfterCapture(verifyCtx.colors, performance.now());
+  setAutoCapUI('cooldown', 0);
   verifyCtx = null;
   if (scanStepIdx < 5) { scanStepIdx++; updateScanStepUI(); window.scrollTo(0, 0); }
   else openScanReview();
@@ -5210,6 +5465,7 @@ $('#scanUse').addEventListener('click', () => {
     return;
   }
   paintHistory = [];
+  markCubeEntered(true);
   renderPaint();
   stopScanner();
   showView('solve');
