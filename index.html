@@ -4015,7 +4015,7 @@ function faceChipHTML(token, display) {
    telephoto FOV so faces stay readable), flat saturated matte
    stickers with rounded corners and thick black gaps, one soft
    blurred elliptical floor shadow, no gloss or specular glare.
-   A quarter turn takes ~400 ms with ease-in-out cubic (soft accel /
+   Turns use ease-in-out cubic (soft accel /
    decel, no overshoot or wobble); the layer rotates as one rigid
    body, then the settled state is rebuilt from the engine, so the
    picture can never drift from the true cube. Rapid Next presses
@@ -4604,6 +4604,9 @@ function createMiniCube(el, opts) {
     const t = (now - t0) / 1000;
     let q;
     if (mode.kind === 'anim' && !reduced) {
+      // Loop timing: 0.85 s hold, then the turn itself takes 1.2 s
+      // (0.85–2.05 s) — deliberately slow, matching the slowed manual
+      // stepping elsewhere — then a 1.4 s hold before it repeats.
       const cyc = t % 3.8;
       let p = 0, op = 1;
       if (cyc < 0.85) { p = 0; op = Math.min(1, cyc / 0.3); }
@@ -4722,13 +4725,41 @@ function renderSolution() {
     chip.classList.toggle('done', i < pos);
   });
 }
-// Step one move with the layer-turn animation. dir=+1 forward, -1 back.
-// Back is the exact reverse animation at the same speed. Steps queue:
-// rapid Next/Back presses run one after another, never mid-turn.
-// Manual stepping (turnMs omitted) always turns at ~400 ms; autoplay
-// passes its own slower turn time from the SPEEDS table below.
+// Manual stepping speeds, tied to the same Speed selector as autoplay
+// (default Slow). A manual step first holds a short cue-preview pause —
+// the push arrow, arc and lit-up layer stay on screen so you can find
+// the layer on your real cube — then the turn itself plays:
+//   slow   350 ms preview + 1000 ms turn = ~1.35 s per step
+//   normal 250 ms preview +  700 ms turn = ~0.95 s per step
+//   fast   150 ms preview +  400 ms turn = ~0.55 s per step
+// Half turns take 1.35x the turn time inside animateTo, so a Slow
+// half turn runs ~1350 ms. Reduced-motion still snaps the turn
+// instantly (the preview pause still applies). Autoplay passes its
+// own turnMs and is unaffected — it runs its own longer preview.
+// Steps queue: rapid Next/Back presses run one after another, each
+// with its own preview, never mid-turn. Back is the exact reverse
+// animation at the same speed.
+const MANUAL_SPECS = {
+  slow: { preview: 350, turn: 1000 },
+  normal: { preview: 250, turn: 700 },
+  fast: { preview: 150, turn: 400 }
+};
+function manualSpec() {
+  const sel = document.querySelector('#solSpeed');
+  return MANUAL_SPECS[(sel && sel.value) || 'slow'] || MANUAL_SPECS.slow;
+}
+function waitMs(ms) { return new Promise(r => setTimeout(r, ms)); }
+// Shared slow manual animation for the lesson/demo players (they have
+// no speed selector, so they always use the Slow spec): show the cue,
+// hold the preview pause, then play the turn.
+async function manualAnimate(player, fromDisp, tok, toDisp) {
+  try { player.showArrow(tok); } catch (e) {}
+  await waitMs(MANUAL_SPECS.slow.preview);
+  await player.animateTo(fromDisp, tok, toDisp, MANUAL_SPECS.slow.turn);
+}
 function solStep(dir, turnMs) {
   if (!solPlayer) return Promise.resolve();
+  const isManual = turnMs == null;
   const run = async () => {
     if (!solPlayer) return;
     const { toks } = solPlayer;
@@ -4737,8 +4768,18 @@ function solStep(dir, turnMs) {
     if (to < 0 || to > toks.length) return;
     solPlayer.busy = true;
     const tok = dir > 0 ? toks[from] : invToken(toks[to]);
-    const dur = turnMs != null ? turnMs : 400;
-    await solPlayer.player.animateTo(solDisplay(from), tok, solDisplay(to), dur);
+    if (isManual) {
+      // Cue-preview pause: keep this move's cue on screen — for Back,
+      // switch it to the reverse move's cue — before any motion starts.
+      // The spec is read here, at run time, so changing the Speed
+      // selector also retimes steps already queued.
+      try { solPlayer.player.showArrow(tok); } catch (e) {}
+      await waitMs(manualSpec().preview);
+      if (!solPlayer) return;
+      await solPlayer.player.animateTo(solDisplay(from), tok, solDisplay(to), manualSpec().turn);
+    } else {
+      await solPlayer.player.animateTo(solDisplay(from), tok, solDisplay(to), turnMs);
+    }
     solPlayer.pos = to;
     solPlayer.busy = false;
     renderSolution();
@@ -5318,12 +5359,14 @@ function wireDemo(id, tokens, startState, colorMap) {
     $('#' + id + 'Prev').disabled = pos === 0;
     $('#' + id + 'Next').disabled = pos >= tokens.length;
   };
-  // Steps queue, so rapid taps never land mid-turn.
+  // Steps queue, so rapid taps never land mid-turn. Manual stepping
+  // uses the shared Slow manual timing: 350 ms cue preview, then a
+  // 1000 ms turn (half turns ~1350 ms) — see MANUAL_SPECS.
   const step = dir => {
     chain = chain.then(async () => {
       const to = pos + dir;
       if (to < 0 || to > tokens.length) return;
-      await player.animateTo(disp(pos), dir > 0 ? tokens[pos] : invToken(tokens[to]), disp(to), 420);
+      await manualAnimate(player, disp(pos), dir > 0 ? tokens[pos] : invToken(tokens[to]), disp(to));
       pos = to; render();
     });
     return chain;
@@ -5410,14 +5453,14 @@ function openFoundationLesson(id) {
       onMove: tok => {
         const before = dispDemo();
         demoState = applyMove(demoState, tok);
-        lettersPlayer.animateTo(before, tok, dispDemo(), 320);
+        lettersPlayer.animateTo(before, tok, dispDemo(), MANUAL_SPECS.slow.turn);
       }
     });
     const drawDemo = () => lettersPlayer.render(dispDemo());
     buildMovePad($('#lettersPad'), t => {
       const before = dispDemo();
       demoState = applyMove(demoState, t);
-      lettersPlayer.animateTo(before, t, dispDemo(), 320);
+      lettersPlayer.animateTo(before, t, dispDemo(), MANUAL_SPECS.slow.turn);
     });
     drawDemo();
     $('#lettersReset').addEventListener('click', () => { demoState = SOLVED_STR; drawDemo(); });
@@ -5735,7 +5778,7 @@ function renderWalk() {
       walk.player.showArrow(mv);
       await wait(750);
       while (!cancelled) {
-        await walk.player.animateTo(beforeDisp, mv, afterDisp, 640);
+        await walk.player.animateTo(beforeDisp, mv, afterDisp, MANUAL_SPECS.slow.turn);
         if (cancelled) break;
         await wait(600);
         if (cancelled) break;
